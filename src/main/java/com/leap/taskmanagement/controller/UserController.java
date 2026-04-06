@@ -1,7 +1,7 @@
-package com.leap.learningmore.controller;
+package com.leap.taskmanagement.controller;
 
-import com.leap.learningmore.entity.User;
-import com.leap.learningmore.service.UserService;
+import com.leap.taskmanagement.entity.User;
+import com.leap.taskmanagement.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,34 +9,40 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/users")
-public class UserController{
+public class UserController {
     private final UserService service;
-    public UserController(UserService service){
+
+    public UserController(UserService service) {
         this.service = service;
     }
+
     //Get /users
     @GetMapping
-    public List<User> getAll(){
+    public List<User> getAll() {
         return service.getAllUsers();
     }
+
     //GET /users/{id}
     @GetMapping("/users")
-    public User getById(@PathVariable Integer id){
+    public User getById(@PathVariable Integer id) {
         return service.getUserById(id);
     }
+
     //POST
     @PostMapping
-    public User create(@RequestBody User user){
+    public User create(@RequestBody User user) {
         return service.createUser(user);
     }
+
     //PUT
     @PutMapping("/{id}")
-        public User update(@PathVariable Integer id, @Valid @RequestBody User user){
-            return service.updateUser(id, user);
-        }
+    public User update(@PathVariable Integer id, @Valid @RequestBody User user) {
+        return service.updateUser(id, user);
+    }
+
     //Delete
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Integer id){
+    public void delete(@PathVariable Integer id) {
         service.deleteUser(id);
     }
 }

@@ -1,4 +1,4 @@
-package com.leap.learningmore.entity;
+package com.leap.taskmanagement.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name="users")
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,28 +17,34 @@ public class User {
     private String name;
 
     @NotNull
-    @Min(value = 18, message="User must be at least 18")
+    @Min(value = 18, message = "User must be at least 18")
     @Column(nullable = false)
     private int age;
 
-    public User(){}
+    public User() {
+    }
 
-    public Integer getId(){
+    public Integer getId() {
         return id;
     }
-    public String getName(){
+
+    public String getName() {
         return name;
     }
-    public Integer getAge(){
+
+    public Integer getAge() {
         return age;
     }
-    public void setId(Integer id){
+
+    public void setId(Integer id) {
         this.id = id;
     }
-    public void setName(String name){
+
+    public void setName(String name) {
         this.name = name;
     }
-    public void setAge(Integer age){
+
+    public void setAge(Integer age) {
         this.age = age;
     }
 
